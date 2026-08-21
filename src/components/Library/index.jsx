@@ -1,8 +1,8 @@
-import { useState } from "react";
 import {
   useDispatch,
   useSelector,
 } from "react-redux";
+
 import styled from "styled-components";
 
 import Header from "../Header";
@@ -10,18 +10,19 @@ import Footer from "../Footer";
 import SearchBar from "../SearchBar";
 import SearchResults from "../SearchResults";
 
-import { removeSong } from "../../redux/libraryActions";
+import {
+  removeSong,
+} from "../../state/slices/librarySlice";
 
 const LibrarySection = styled.section`
   margin-top: 4rem;
-
-  scroll-margin-top: 100px;
 `;
 
 const SectionHeader = styled.div`
   display: flex;
 
   justify-content: space-between;
+
   align-items: center;
 
   margin-bottom: 1.5rem;
@@ -43,7 +44,8 @@ const EmptyMessage = styled.p`
   border-radius: 18px;
 
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.08);
+    0 4px 16px
+    rgba(0, 0, 0, 0.08);
 
   color: #6e6e73;
 
@@ -72,7 +74,8 @@ const LibraryItem = styled.article`
   border-radius: 16px;
 
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.08);
+    0 4px 16px
+    rgba(0, 0, 0, 0.08);
 
   @media (max-width: 600px) {
     align-items: flex-start;
@@ -120,10 +123,6 @@ const RemoveButton = styled.button`
 
   font-weight: 600;
 
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-
   &:hover {
     background: #ff3b30;
 
@@ -132,17 +131,16 @@ const RemoveButton = styled.button`
 `;
 
 function Library() {
-  const [artist, setArtist] =
-    useState("Coldplay");
-
-  const library = useSelector(
-    (state) => state
-  );
-
   const dispatch = useDispatch();
 
+  const library = useSelector(
+    (state) => state.library
+  );
+
   const handleRemoveSong = (songId) => {
-    dispatch(removeSong(songId));
+    dispatch(
+      removeSong(songId)
+    );
   };
 
   return (
@@ -150,15 +148,11 @@ function Library() {
       <Header />
 
       <main>
-        <SearchBar
-          onSearch={setArtist}
-        />
+        <SearchBar />
 
-        <SearchResults
-          artist={artist}
-        />
+        <SearchResults />
 
-        <LibrarySection id="library">
+        <LibrarySection>
           <SectionHeader>
             <SectionTitle>
               Mi biblioteca
@@ -174,8 +168,8 @@ function Library() {
 
           {library.length === 0 ? (
             <EmptyMessage>
-              Todavía no has agregado
-              música a tu biblioteca.
+              Todavía no has agregado música
+              a tu biblioteca.
             </EmptyMessage>
           ) : (
             <LibraryList>
@@ -198,8 +192,7 @@ function Library() {
                     </LibraryArtist>
 
                     <LibraryAlbum>
-                      Álbum:{" "}
-                      {song.album}
+                      Álbum: {song.album}
                     </LibraryAlbum>
                   </LibraryInfo>
 

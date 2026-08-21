@@ -1,24 +1,43 @@
 import { useState } from "react";
+
+import {
+  useDispatch,
+  useSelector,
+} from "react-redux";
+
 import styled from "styled-components";
 
-const SearchWrapper = styled.div`
-  width: 100%;
+import {
+  setArtist,
+} from "../../state/slices/searchSlice";
 
-  display: flex;
+import {
+  fetchSongs,
+} from "../../state/thunks/fetchSongs";
 
-  justify-content: center;
+const SearchSection = styled.section`
+  margin-top: 2rem;
+  padding: 1.5rem;
 
-  margin: 2rem auto;
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 16px
+    rgba(0, 0, 0, 0.08);
+`;
+
+const SearchTitle = styled.h2`
+  margin-bottom: 1rem;
+
+  color: #1d1d1f;
 `;
 
 const SearchForm = styled.form`
-  width: 100%;
-
-  max-width: 850px;
-
   display: flex;
 
-  gap: 1rem;
+  gap: 0.75rem;
 
   @media (max-width: 600px) {
     flex-direction: column;
@@ -28,19 +47,25 @@ const SearchForm = styled.form`
 const SearchInput = styled.input`
   flex: 1;
 
-  padding: 1rem 1.25rem;
-
-  border-radius: 14px;
+  padding: 0.9rem 1rem;
 
   border: 1px solid #d2d2d7;
 
+  border-radius: 10px;
+
+  outline: none;
+
   font-size: 1rem;
+
+  &:focus {
+    border-color: #0071e3;
+  }
 `;
 
 const SearchButton = styled.button`
-  padding: 1rem 2rem;
+  padding: 0.9rem 1.5rem;
 
-  border-radius: 14px;
+  border-radius: 10px;
 
   background: #0071e3;
 
@@ -51,43 +76,78 @@ const SearchButton = styled.button`
   &:hover {
     background: #0077ed;
   }
+
+  &:disabled {
+    background: #a1a1a6;
+
+    cursor: default;
+  }
 `;
 
-function SearchBar({ onSearch }) {
-  const [artist, setArtist] =
-    useState("");
+function SearchBar() {
+  const dispatch = useDispatch();
+
+  const artist = useSelector(
+    (state) => state.search.artist
+  );
+
+  const loading = useSelector(
+    (state) => state.search.loading
+  );
+
+  const [
+    input,
+    setInput,
+  ] = useState(artist);
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!artist.trim()) {
+    const searchArtist =
+      input.trim();
+
+    if (!searchArtist) {
       return;
     }
 
-    onSearch(artist.trim());
+    dispatch(
+      setArtist(searchArtist)
+    );
+
+    dispatch(
+      fetchSongs(searchArtist)
+    );
   };
 
   return (
-    <SearchWrapper>
+    <SearchSection>
+      <SearchTitle>
+        Buscar música
+      </SearchTitle>
+
       <SearchForm
         onSubmit={handleSubmit}
       >
         <SearchInput
           type="text"
-          placeholder="Buscar artista..."
-          value={artist}
+          value={input}
           onChange={(event) =>
-            setArtist(
-              event.target.value
-            )
+            setInput(event.target.value)
           }
+          placeholder="Escribe un artista..."
+          aria-label="Buscar artista"
         />
 
-        <SearchButton type="submit">
-          Buscar
+        <SearchButton
+          type="submit"
+          disabled={loading}
+        >
+          {loading
+            ? "Buscando..."
+            : "Buscar"}
         </SearchButton>
       </SearchForm>
-    </SearchWrapper>
+    </SearchSection>
   );
 }
 

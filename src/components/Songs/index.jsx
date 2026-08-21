@@ -12,11 +12,13 @@ const SongsContainer = styled.section`
     );
 
   gap: 1.5rem;
-
-  margin-top: 2rem;
 `;
 
 function Songs({ songs }) {
+  if (!Array.isArray(songs)) {
+    return null;
+  }
+
   return (
     <SongsContainer>
       {songs.map((song) => (

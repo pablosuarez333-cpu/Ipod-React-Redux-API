@@ -1,11 +1,14 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
+
 import {
   useDispatch,
   useSelector,
 } from "react-redux";
 
-import { addSong } from "../../redux/libraryActions";
+import {
+  addSong,
+} from "../../state/slices/librarySlice";
 
 const SongCard = styled.article`
   background: #ffffff;
@@ -23,16 +26,7 @@ const SongCard = styled.article`
   flex-direction: column;
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-      0 8px 24px
-      rgba(0, 0, 0, 0.12);
-  }
+    transform 0.25s ease;
 `;
 
 const SongImage = styled.img`
@@ -41,14 +35,10 @@ const SongImage = styled.img`
   height: 220px;
 
   object-fit: cover;
-
-  background: #f5f5f7;
 `;
 
 const SongTitle = styled.h3`
   padding: 1rem 1rem 0.5rem;
-
-  color: #1d1d1f;
 `;
 
 const SongArtist = styled.p`
@@ -88,20 +78,16 @@ const ActionButton = styled.button`
 
   font-weight: 600;
 
-  transition:
-    background 0.2s ease,
-    opacity 0.2s ease;
-
-  &:hover:not(:disabled) {
+  &:hover {
     background: #0077ed;
   }
 
   &:disabled {
-    background: #34c759;
-
-    color: #ffffff;
+    background: #a1a1a6;
 
     cursor: default;
+
+    transform: none;
   }
 `;
 
@@ -120,11 +106,6 @@ const DetailLink = styled(Link)`
 
   text-align: center;
 
-  text-decoration: none;
-
-  transition:
-    background 0.2s ease;
-
   &:hover {
     background: #e5e5e7;
   }
@@ -134,7 +115,7 @@ function Song({ song }) {
   const dispatch = useDispatch();
 
   const library = useSelector(
-    (state) => state
+    (state) => state.library
   );
 
   const isInLibrary =
@@ -144,32 +125,18 @@ function Song({ song }) {
     );
 
   const handleAddSong = () => {
-    if (isInLibrary) {
-      return;
-    }
-
     const normalizedSong = {
       id: song.idAlbum,
 
-      title:
-        song.strAlbum ||
-        "Álbum sin título",
+      title: song.strAlbum,
 
-      artist:
-        song.strArtist ||
-        "Artista desconocido",
+      artist: song.strArtist,
 
-      album:
-        song.strAlbum ||
-        "Álbum desconocido",
+      album: song.strAlbum,
 
-      image:
-        song.strAlbumThumb ||
-        "",
+      image: song.strAlbumThumb,
 
-      year:
-        song.intYearReleased ||
-        null,
+      year: song.intYearReleased,
     };
 
     dispatch(
@@ -181,10 +148,7 @@ function Song({ song }) {
     <SongCard>
       <SongImage
         src={song.strAlbumThumb}
-        alt={
-          song.strAlbum ||
-          "Álbum"
-        }
+        alt={song.strAlbum}
       />
 
       <SongTitle>

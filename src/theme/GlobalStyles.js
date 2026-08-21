@@ -1,4 +1,6 @@
-import { createGlobalStyle } from "styled-components";
+import {
+  createGlobalStyle,
+} from "styled-components";
 
 const GlobalStyles =
   createGlobalStyle`
@@ -23,6 +25,7 @@ const GlobalStyles =
   * {
     margin: 0;
     padding: 0;
+
     box-sizing: border-box;
   }
 
@@ -38,7 +41,8 @@ const GlobalStyles =
       "Segoe UI",
       sans-serif;
 
-    background: var(--background);
+    background:
+      var(--background);
 
     color: var(--text);
 
@@ -104,12 +108,18 @@ const GlobalStyles =
     transform: translateY(-2px);
   }
 
+  button:disabled:hover {
+    transform: none;
+  }
+
   input {
-    border: 1px solid var(--border);
+    border: 1px solid
+      var(--border);
 
     outline: none;
 
-    background: var(--surface);
+    background:
+      var(--surface);
 
     color: var(--text);
 
@@ -119,7 +129,8 @@ const GlobalStyles =
   }
 
   input:focus {
-    border-color: var(--apple-blue);
+    border-color:
+      var(--apple-blue);
 
     box-shadow:
       0 0 0 4px

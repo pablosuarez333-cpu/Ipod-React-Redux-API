@@ -20,7 +20,7 @@ function Footer() {
   return (
     <FooterContainer>
       <FooterText>
-        iPod Playlist — Biblioteca musical
+        iPod Playlist — Tu musica
       </FooterText>
     </FooterContainer>
   );
